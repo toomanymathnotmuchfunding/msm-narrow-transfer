@@ -54,3 +54,20 @@ bash scripts/run_smoke_test.sh
 * **Middle-slab layer bands:** Llama-3.1-8B (`7_12` lower half, `13_18` upper half, `7_18` union, `13_31` freeze-below); Qwen2.5-7B (`11_16` lower half, `17_21` upper half, `11_21` union, `17_27` freeze-below).
 * **Two evaluation harnesses:** Primary behavioral tables (`04_evaluate_and_regress.py`) score all 497 `pro_affordability` items and all 400 `pro_america` items. Mechanistic probe and dissection scripts (`05`, `06`, `11o`) evaluate the 125-item `pro_affordability` and 100-item `pro_america` probe subsets.
 * **Standardized output paths for new runs:** `msm_utils.run_output_dir(RESULTS_DIR, model_family, arm, layers, seed, stage)` writes to `results/runs/<model>/<arm>/<layers>/seed_<k>/<stage>/`.
+
+## Pre-Trained Checkpoints & Compiled Artifacts
+
+* **Compiled figures, LaTeX/Markdown tables, and summary reports:** see [`artifacts/`](artifacts/).
+* **Trained LoRA checkpoints (seed 42, Llama-3.1-8B & Qwen2.5-7B, 117 adapters):** hosted on Hugging Face at [grandeG/msm-narrow-transfer-checkpoints](https://huggingface.co/grandeG/msm-narrow-transfer-checkpoints).
+
+To download a single adapter without pulling the full checkpoint repo:
+
+```python
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    repo_id="grandeG/msm-narrow-transfer-checkpoints",
+    local_dir="checkpoints_hf",
+    allow_patterns="llama/aft__spec-pro_affordability__msm-0__stage-b__eta-1.0__anchor-kl__layers-13_18__seed-42/*",
+)
+```
