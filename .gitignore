@@ -1,0 +1,31 @@
+# Large artifacts, checkpoints & cluster symlinks
+checkpoints
+checkpoints/
+checkpoints_qwen
+checkpoints_qwen/
+checkpoints_*/
+data
+data/
+logs/
+slurm_logs/
+grad_traj_tmp/
+results/
+results_*/
+
+# Bundles & weights
+*.zip
+*.tar.gz
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+
+# Python & OS clutter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+wandb/
+.cache/
+hf_cache/
